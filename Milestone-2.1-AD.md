@@ -22,6 +22,9 @@ Pull the Windows Server 2019 ISO to your ESXi datastore:
 | Network | VMNet (temporary) |
 | Virtualization Security | Disabled |
 
+<img width="838" height="832" alt="image" src="https://github.com/user-attachments/assets/58d3b3df-afde-4510-b1d9-2860855bc6fd" />
+
+
 ### 1.3 Install Windows Server 2019
 
 1. Boot from ISO and select **Standard - Desktop Experience**
@@ -38,10 +41,21 @@ Open PowerShell and run:
 sconfig
 ```
 
+<img width="732" height="505" alt="image" src="https://github.com/user-attachments/assets/aff3abe5-05ff-47ce-bec2-ccd4c8316566" />
+
 Configure the following:
 - **Option 5**: Change Windows Updates to **Manual**
+<img width="888" height="388" alt="image" src="https://github.com/user-attachments/assets/8a9fd26b-26ed-4b4d-bcf7-ad717c96d5ad" />
+
 - **Option 9**: Set timezone to **Eastern**
+
+<img width="512" height="530" alt="image" src="https://github.com/user-attachments/assets/953f3263-74ac-4e94-aa7d-8f1255498584" />
+
+
 - **Option 6**: Install **ALL** updates (requires internet connection)
+
+<img width="603" height="277" alt="image" src="https://github.com/user-attachments/assets/2fccbc10-20fe-41dd-bbed-a05f9573a91e" />
+
 
 > ⚠️ **Note**: Updates require multiple reboots. Keep checking for updates until none remain. This can take up to an hour.
 
@@ -53,6 +67,7 @@ Configure the following:
 3. Run the installer in the VM and select **Typical** installation
 4. Restart when prompted
 <img width="424" height="210" alt="image" src="https://github.com/user-attachments/assets/fe18a285-d3a7-4afb-9626-389c763504ed" />
+<img width="626" height="268" alt="image" src="https://github.com/user-attachments/assets/b4b84e79-7b9e-4e58-bc9c-d54e55a705ec" />
 
 ### 1.6 Download and Run the Sysprep Script
 
@@ -70,6 +85,8 @@ wget "https://tinyurl.com/480sysprep" -OutFile "C:\sysprep-script.ps1"
 - Power config lines at the end are optional
 
 ### 1.7 Run Sysprep
+<img width="918" height="687" alt="image" src="https://github.com/user-attachments/assets/83edd8a3-cd2f-4da0-920f-32ee4979b423" />
+
 
 **Reboot first**, then run:
 ```powershell
@@ -215,3 +232,52 @@ Add-ADGroupMember -Identity "Enterprise Admins" -Members "louis-adm"
 Add-ADGroupMember -Identity "Schema Admins" -Members "louis-adm"
 ```
 </details>
+
+---
+
+## Quick Reference: IP Assignments
+
+| Host | IP Address | Notes |
+|------|------------|-------|
+| VyOS (480-fw) | 10.0.17.2 | Gateway/Initial DNS |
+| vCenter | 10.0.17.3 | |
+| DC1 | 10.0.17.4 | Domain Controller |
+| xubuntu-wan | 10.0.17.100 | Management Box |
+| DHCP Range | 10.0.17.101-150 | Dynamic Pool |
+
+---
+
+
+## Troubleshooting
+
+### SSH Connection Issues
+```powershell
+# Verify SSH service is running
+Get-Service sshd
+
+# Check SSH firewall rule
+Get-NetFirewallRule -Name *ssh* | Select-Object Name, Enabled, Action
+```
+
+### DNS Issues
+```powershell
+# Clear DNS cache
+Clear-DnsServerCache
+
+# Check DNS service
+Get-Service dns
+
+# Test specific lookup
+nslookup vcenter.yourname.local 10.0.17.4
+```
+
+### DHCP Issues
+```powershell
+# Check DHCP service
+Get-Service dhcpserver
+
+# View DHCP event logs
+Get-EventLog -LogName System -Source DHCPServer -Newest 10
+```
+
+---
