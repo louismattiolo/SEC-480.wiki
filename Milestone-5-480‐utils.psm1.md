@@ -86,6 +86,9 @@ Host 10.0.17.100
 
 # Building the module
 
+[480-utils.psm1](https://github.com/louismattiolo/SEC-480/blob/main/modules/480-utils/480-utils.psm1)
+[480.json](https://github.com/louismattiolo/SEC-480/blob/main/480.json)
+[480driver.ps1](https://github.com/louismattiolo/SEC-480/blob/main/480driver.ps1)
 ## File Structure
 ```
 SEC-480/
